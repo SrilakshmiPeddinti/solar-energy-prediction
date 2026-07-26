@@ -175,6 +175,20 @@ def test_category_7_security():
     m_res = mt.generate_tenant_context("TENANT-A", "Acme Solar")
     assert m_res["tenant_id"] == "TENANT-A"
 
+    # Verify SQL Injection is blocked on tenant_id
+    with pytest.raises(ValueError, match="potential SQL injection"):
+        mt.generate_tenant_context("tenant-a' OR '1'='1", "Acme Solar")
+
+    with pytest.raises(ValueError, match="potential SQL injection"):
+        mt.generate_tenant_context("tenant-a; DROP TABLE users;", "Acme Solar")
+
+    with pytest.raises(ValueError, match="potential SQL injection"):
+        mt.generate_tenant_context("tenant-a--", "Acme Solar")
+
+    # Verify input validation blocks unsafe characters on tenant_name
+    with pytest.raises(ValueError, match="unsafe characters"):
+        mt.generate_tenant_context("TENANT-A", "Acme; Solar")
+
     sso = SSOIdPFederationManager()
     s_res = sso.authenticate_saml_assertion("<xml>valid</xml>", "user@acme.com")
     assert s_res["authenticated"] is True
