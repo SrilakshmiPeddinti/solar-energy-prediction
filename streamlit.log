@@ -1,0 +1,17 @@
+
+Collecting usage statistics. To deactivate, set browser.gatherUsageStats to False.
+
+
+  You can now view your Streamlit app in your browser.
+
+  Network URL: http://192.168.0.2:8501
+  External URL: http://34.133.87.101:8501
+
+2026-07-26 17:09:31 [INFO] predict — Loaded model: Gradient Boosting (trained 20260726_170426)
+2026-07-26 17:09:31 [INFO] predict — Prediction: {'predicted_kwh': 2.7689, 'model_name': 'Gradient Boosting', 'confidence': 'High'}
+2026-07-26 17:09:31 [INFO] matplotlib.category — Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-07-26 17:09:31 [INFO] matplotlib.category — Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-07-26 17:09:36 [INFO] predict — Prediction: {'predicted_kwh': 2.7689, 'model_name': 'Gradient Boosting', 'confidence': 'High'}
+2026-07-26 17:09:36 [INFO] matplotlib.category — Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-07-26 17:09:36 [INFO] matplotlib.category — Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+  Stopping...
