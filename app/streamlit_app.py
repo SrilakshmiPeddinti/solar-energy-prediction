@@ -74,6 +74,11 @@ st.markdown("""
         transition: transform 0.1s;
     }
     .stButton button:hover { transform: scale(1.03); }
+    .stButton button:focus, .stButton button:focus-visible {
+        outline: 2px solid #FFD700 !important;
+        outline-offset: 2px !important;
+        box-shadow: 0 0 8px #FFD700 !important;
+    }
     
     /* Info boxes */
     .info-card {
@@ -175,16 +180,37 @@ with st.sidebar:
     st.markdown("---")
     st.markdown("### 🌤 Weather Conditions")
 
-    temperature      = st.slider("🌡 Temperature (°C)",        -10.0, 55.0,  28.0, 0.5)
-    humidity         = st.slider("💧 Humidity (%)",              0.0, 100.0,  45.0, 1.0)
-    cloud_cover      = st.slider("☁️ Cloud Cover (%)",           0.0, 100.0,  10.0, 1.0)
-    solar_irradiance = st.slider("☀️ Solar Irradiance (W/m²)",   0.0, 1200.0, 850.0, 10.0)
-    wind_speed       = st.slider("💨 Wind Speed (m/s)",          0.0,  40.0,   3.5, 0.5)
-    rainfall         = st.slider("🌧 Rainfall (mm)",             0.0, 100.0,   0.0, 0.5)
+    temperature      = st.slider(
+        "🌡 Temperature (°C)",        -10.0, 55.0,  28.0, 0.5,
+        help="Ambient temperature. High temperatures reduce solar panel efficiency due to thermodynamic derating."
+    )
+    humidity         = st.slider(
+        "💧 Humidity (%)",              0.0, 100.0,  45.0, 1.0,
+        help="Relative humidity percentage. High humidity can lead to condensation, dust adhesion, and light scattering."
+    )
+    cloud_cover      = st.slider(
+        "☁️ Cloud Cover (%)",           0.0, 100.0,  10.0, 1.0,
+        help="Percentage of the sky obscured by clouds. Directly attenuates incoming solar radiation."
+    )
+    solar_irradiance = st.slider(
+        "☀️ Solar Irradiance (W/m²)",   0.0, 1200.0, 850.0, 10.0,
+        help="Global Horizontal Irradiance (GHI). This is the primary driver of solar photovoltaic energy generation."
+    )
+    wind_speed       = st.slider(
+        "💨 Wind Speed (m/s)",          0.0,  40.0,   3.5, 0.5,
+        help="Wind speed helps cool down the photovoltaic cells, increasing overall generation efficiency."
+    )
+    rainfall         = st.slider(
+        "🌧 Rainfall (mm)",             0.0, 100.0,   0.0, 0.5,
+        help="Precipitation depth. Can wash away dust and soil but is typically accompanied by heavy cloud cover."
+    )
 
     st.markdown("---")
     st.markdown("### 🕐 Time")
-    hour  = st.slider("Hour of Day",  6, 19, 12)
+    hour  = st.slider(
+        "Hour of Day",  6, 19, 12,
+        help="Solar elevation angle and intensity vary significantly by hour, peaking at solar noon."
+    )
     month = st.selectbox(
         "Month",
         options=list(range(1, 13)),
@@ -193,6 +219,7 @@ with st.sidebar:
             "July","August","September","October","November","December"
         ][m-1],
         index=5,
+        help="Seasonal solar path variations and ambient weather patterns depend on the time of year."
     )
 
     st.markdown("---")
@@ -248,6 +275,8 @@ with tab1:
 
         with col_left:
             if predict_btn or True:
+                if predict_btn:
+                    st.toast("⚡ Real-time solar prediction calculated!", icon="☀️")
                 result = predictor.predict({
                     "temperature_c":        temperature,
                     "humidity_pct":         humidity,
@@ -266,7 +295,7 @@ with tab1:
                 conf_color = {"High": "#06D6A0", "Medium": "#FFD700", "Low": "#FF6B35"}[confidence]
 
                 st.markdown(f"""
-                <div class="info-card">
+                <div class="info-card" role="status" aria-live="polite" aria-atomic="true">
                     <h3 style="margin:0; color:#FFD700">Predicted Output</h3>
                     <p style="font-size:3rem; font-weight:900; margin:0.2rem 0; color:#FFD700">
                         {predicted_kwh:.4f} kWh
