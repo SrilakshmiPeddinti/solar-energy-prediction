@@ -175,16 +175,23 @@ with st.sidebar:
     st.markdown("---")
     st.markdown("### 🌤 Weather Conditions")
 
-    temperature      = st.slider("🌡 Temperature (°C)",        -10.0, 55.0,  28.0, 0.5)
-    humidity         = st.slider("💧 Humidity (%)",              0.0, 100.0,  45.0, 1.0)
-    cloud_cover      = st.slider("☁️ Cloud Cover (%)",           0.0, 100.0,  10.0, 1.0)
-    solar_irradiance = st.slider("☀️ Solar Irradiance (W/m²)",   0.0, 1200.0, 850.0, 10.0)
-    wind_speed       = st.slider("💨 Wind Speed (m/s)",          0.0,  40.0,   3.5, 0.5)
-    rainfall         = st.slider("🌧 Rainfall (mm)",             0.0, 100.0,   0.0, 0.5)
+    temperature      = st.slider("🌡 Temperature (°C)",        -10.0, 55.0,  28.0, 0.5,
+                                 help="Ambient temperature. High temperatures (>25°C) can actually lower PV cell efficiency due to their negative temperature coefficient.")
+    humidity         = st.slider("💧 Humidity (%)",              0.0, 100.0,  45.0, 1.0,
+                                 help="Relative humidity. High humidity can lead to condensation and light scattering, reducing instantaneous energy generation.")
+    cloud_cover      = st.slider("☁️ Cloud Cover (%)",           0.0, 100.0,  10.0, 1.0,
+                                 help="Percentage of the sky covered by clouds, which directly blocks and scatters sunlight, decreasing solar panel output.")
+    solar_irradiance = st.slider("☀️ Solar Irradiance (W/m²)",   0.0, 1200.0, 850.0, 10.0,
+                                 help="Global Horizontal Irradiance (GHI). Higher solar irradiance provides more direct photon energy, leading to higher output.")
+    wind_speed       = st.slider("💨 Wind Speed (m/s)",          0.0,  40.0,   3.5, 0.5,
+                                 help="Wind speed at the site. Higher wind speeds cool solar panels, lowering PV cell operating temperature and slightly raising efficiency.")
+    rainfall         = st.slider("🌧 Rainfall (mm)",             0.0, 100.0,   0.0, 0.5,
+                                 help="Precipitation rate. While rain blocks immediate solar generation, it acts as a natural cleaner to clear soiling and dust.")
 
     st.markdown("---")
     st.markdown("### 🕐 Time")
-    hour  = st.slider("Hour of Day",  6, 19, 12)
+    hour  = st.slider("Hour of Day",  6, 19, 12,
+                      help="Hour of the day (6 AM to 7 PM). Standard solar production is limited to daylight hours.")
     month = st.selectbox(
         "Month",
         options=list(range(1, 13)),
@@ -193,6 +200,7 @@ with st.sidebar:
             "July","August","September","October","November","December"
         ][m-1],
         index=5,
+        help="The month of the year, representing seasonal shifts in day length and solar elevation angle."
     )
 
     st.markdown("---")
@@ -216,20 +224,25 @@ metrics = load_metrics()
 if df is not None:
     col1, col2, col3, col4 = st.columns(4)
     with col1:
-        st.metric("📊 Total Records",   f"{len(df):,}")
+        st.metric("📊 Total Records",   f"{len(df):,}",
+                  help="The total number of historical data records available in the preprocessed database.")
     with col2:
         avg_kwh = df["energy_output_kwh"].mean()
-        st.metric("⚡ Avg Output",       f"{avg_kwh:.3f} kWh")
+        st.metric("⚡ Avg Output",       f"{avg_kwh:.3f} kWh",
+                  help="The average energy generated per hour across all records in the historical database.")
     with col3:
         max_kwh = df["energy_output_kwh"].max()
-        st.metric("🔝 Peak Output",      f"{max_kwh:.3f} kWh")
+        st.metric("🔝 Peak Output",      f"{max_kwh:.3f} kWh",
+                  help="The highest recorded hourly energy generation observed in the historical dataset.")
     with col4:
         if metrics:
             bm = metrics.get("best_model", "—")
             r2 = metrics.get(bm, {}).get("r2", 0) * 100
-            st.metric("🤖 Best Model R²",  f"{r2:.1f}%")
+            st.metric("🤖 Best Model R²",  f"{r2:.1f}%",
+                      help=f"The coefficient of determination (R²) of the best performing model ({bm}), indicating the proportion of variance explained.")
         else:
-            st.metric("🤖 Best Model R²", "Train first")
+            st.metric("🤖 Best Model R²", "Train first",
+                      help="The best model performance score will appear once models are trained using src/train.py.")
 
 st.markdown("---")
 
@@ -285,9 +298,12 @@ with tab1:
 
                 st.markdown("")
                 c1, c2, c3 = st.columns(3)
-                c1.metric("☀️ Daily Est.", f"{daily_est:.2f} kWh")
-                c2.metric("📅 Monthly Est.", f"{monthly_est:.1f} kWh")
-                c3.metric("🌱 CO₂ Saved/mo", f"{co2_saved:.1f} kg")
+                c1.metric("☀️ Daily Est.", f"{daily_est:.2f} kWh",
+                          help="Estimated daily generation assuming approximately 10 peak-sun hours at this predicted generation rate.")
+                c2.metric("📅 Monthly Est.", f"{monthly_est:.1f} kWh",
+                          help="Estimated monthly generation based on 30 days of the estimated daily solar output.")
+                c3.metric("🌱 CO₂ Saved/mo", f"{co2_saved:.1f} kg",
+                          help="Estimated carbon emissions avoided per month, using an average grid displacement emission factor of 0.42 kg CO₂ per solar kWh.")
 
         with col_right:
             st.markdown("**Output Gauge**")
