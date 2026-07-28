@@ -1,0 +1,5 @@
+# Palette's Journal - Critical Learnings Only
+
+## 2026-07-28 - [State Synchronization & Dynamic Accessibility in Streamlit Dashboards]
+**Learning:** When building interactive ML dashboards in Streamlit, users benefit immensely from predefined Quick Scenarios. However, simply using a preset dropdown can feel brittle if manual slider changes do not automatically revert the dropdown state. Implementing bidirectional binding using session-state keys allows seamless synchronization: manual slider tweaks automatically reset the selectbox to "Custom Settings", preserving the user's workflow. Additionally, dynamic outputs like prediction cards can be made fully accessible to screen readers by wrapping them in semantic HTML blocks containing `role="region"`, `aria-live="polite"`, and `aria-label` attributes so updates are announced automatically.
+**Action:** Always bind Streamlit control widgets to session state keys when mixing automatic preset changes and manual adjustments. Always wrap dynamic numerical metrics inside live accessible regions.
