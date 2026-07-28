@@ -175,6 +175,10 @@ def test_category_7_security():
     m_res = mt.generate_tenant_context("TENANT-A", "Acme Solar")
     assert m_res["tenant_id"] == "TENANT-A"
 
+    # Verify that SQL injection attempts on tenant_id are intercepted and rejected
+    with pytest.raises(ValueError, match="Security Violation"):
+        mt.generate_tenant_context("1' OR '1'='1", "Malicious Tenant")
+
     sso = SSOIdPFederationManager()
     s_res = sso.authenticate_saml_assertion("<xml>valid</xml>", "user@acme.com")
     assert s_res["authenticated"] is True
