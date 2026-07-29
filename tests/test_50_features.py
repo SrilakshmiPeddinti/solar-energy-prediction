@@ -175,6 +175,12 @@ def test_category_7_security():
     m_res = mt.generate_tenant_context("TENANT-A", "Acme Solar")
     assert m_res["tenant_id"] == "TENANT-A"
 
+    # Security verification: Verify that invalid or malicious tenant IDs are rejected (SQL Injection prevention)
+    for bad_tenant_id in ["TENANT' OR '1'='1", "tenant_id; --", "", "tenant;DROP", "invalid space"]:
+        with pytest.raises(ValueError) as excinfo:
+            mt.generate_tenant_context(bad_tenant_id, "Acme Solar")
+        assert "Invalid tenant identifier" in str(excinfo.value)
+
     sso = SSOIdPFederationManager()
     s_res = sso.authenticate_saml_assertion("<xml>valid</xml>", "user@acme.com")
     assert s_res["authenticated"] is True
