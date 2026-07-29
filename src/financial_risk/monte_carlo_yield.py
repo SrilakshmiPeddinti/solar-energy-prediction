@@ -2,7 +2,6 @@
 FEAT-46: Monte Carlo Financial Risk & Revenue Yield Variance Simulator
 50,000-iteration Monte Carlo engine simulating weather volatility, P50/P90 revenue distributions, and Value at Risk (VaR).
 """
-import random
 import numpy as np
 from typing import Dict, Any
 
@@ -12,18 +11,26 @@ class MonteCarloYieldRiskSimulator:
 
     def run_simulation(self, baseline_annual_mwh: float, price_per_mwh_usd: float = 65.0) -> Dict[str, Any]:
         """Executes Monte Carlo simulations for P10, P50, and P90 financial yield curves."""
-        yields = []
-        for _ in range(self.iterations):
-            weather_factor = random.gauss(1.0, 0.08)
-            degradation_factor = random.uniform(0.985, 0.995)
-            annual_mwh = baseline_annual_mwh * weather_factor * degradation_factor
-            revenue = annual_mwh * price_per_mwh_usd * random.gauss(1.0, 0.05)
-            yields.append(revenue)
+        # Performance optimization (Bolt ⚡): Vectorize simulation using NumPy array generation
+        # and use O(N) partitioning with np.partition for quantile retrieval.
+        # This replaces the slow pure-Python loop and full sorting of the yields list.
+        rng = np.random.default_rng()
 
-        yields.sort()
-        p10_rev = yields[int(0.10 * self.iterations)]
-        p50_rev = yields[int(0.50 * self.iterations)]
-        p90_rev = yields[int(0.90 * self.iterations)]
+        weather_factors = rng.normal(1.0, 0.08, self.iterations)
+        degradation_factors = rng.uniform(0.985, 0.995, self.iterations)
+        price_factors = rng.normal(1.0, 0.05, self.iterations)
+
+        annual_mwhs = baseline_annual_mwh * weather_factors * degradation_factors
+        yields = annual_mwhs * price_per_mwh_usd * price_factors
+
+        idx10 = int(0.10 * self.iterations)
+        idx50 = int(0.50 * self.iterations)
+        idx90 = int(0.90 * self.iterations)
+
+        partitioned = np.partition(yields, [idx10, idx50, idx90])
+        p10_rev = float(partitioned[idx10])
+        p50_rev = float(partitioned[idx50])
+        p90_rev = float(partitioned[idx90])
 
         return {
             "iterations": self.iterations,
