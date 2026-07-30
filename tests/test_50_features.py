@@ -179,6 +179,36 @@ def test_category_7_security():
     s_res = sso.authenticate_saml_assertion("<xml>valid</xml>", "user@acme.com")
     assert s_res["authenticated"] is True
 
+    # Test SAML Parsing Security: prevent XXE injection
+    malicious_xxe_xml = """<?xml version="1.0" encoding="ISO-8859-1"?>
+    <!DOCTYPE foo [
+      <!ELEMENT foo ANY >
+      <!ENTITY xxe SYSTEM "file:///etc/passwd" >]>
+    <saml_assertion>&xxe;</saml_assertion>"""
+    s_res_xxe = sso.authenticate_saml_assertion(malicious_xxe_xml, "user@acme.com")
+    assert s_res_xxe["authenticated"] is False
+    assert s_res_xxe["claims"] == {}
+
+    # Test SAML Parsing Security: prevent Entity Expansion (Billion Laughs) DoS
+    malicious_dos_xml = """<?xml version="1.0"?>
+    <!DOCTYPE lolz [
+     <!ENTITY lol "lol">
+     <!ELEMENT lolz (#PCDATA)>
+     <!ENTITY lol1 "&lol;&lol;&lol;&lol;&lol;&lol;&lol;&lol;&lol;&lol;">
+     <!ENTITY lol2 "&lol1;&lol1;&lol1;&lol1;&lol1;&lol1;&lol1;&lol1;&lol1;&lol1;">
+     <!ENTITY lol3 "&lol2;&lol2;&lol2;&lol2;&lol2;&lol2;&lol2;&lol2;&lol2;&lol2;">
+    ]>
+    <lolz>&lol3;</lolz>"""
+    s_res_dos = sso.authenticate_saml_assertion(malicious_dos_xml, "user@acme.com")
+    assert s_res_dos["authenticated"] is False
+    assert s_res_dos["claims"] == {}
+
+    # Test SAML Parsing Security: graceful rejection of totally invalid XML
+    invalid_xml = "<xml>unclosed_tag"
+    s_res_invalid = sso.authenticate_saml_assertion(invalid_xml, "user@acme.com")
+    assert s_res_invalid["authenticated"] is False
+    assert s_res_invalid["claims"] == {}
+
     rbac = AccessControlPolicyEngine()
     r_res = rbac.evaluate_access("Operator", "EXECUTE_DISPATCH", "US_WEST", "US_WEST")
     assert r_res["authorized"] is True
