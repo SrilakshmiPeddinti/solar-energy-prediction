@@ -1,0 +1,3 @@
+## 2026-03-05 - Optimizing Stochastic Monte Carlo Yield Workloads
+**Learning:** In utility-scale solar prediction financial models, running large-scale (e.g., 50,000+) Monte Carlo simulations with pure Python loops and standard library `random` functions causes a severe performance bottleneck. Furthermore, sorting large simulation lists in O(N log N) time to retrieve quantiles (P10/P50/P90) is highly inefficient compared to linear O(N) partitioning.
+**Action:** Always vectorize stochastic/Monte Carlo operations using NumPy arrays and perform O(N) selection using `np.partition` for extremely fast quantile extraction.
