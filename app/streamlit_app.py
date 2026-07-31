@@ -74,6 +74,11 @@ st.markdown("""
         transition: transform 0.1s;
     }
     .stButton button:hover { transform: scale(1.03); }
+    .stButton button:focus-visible {
+        outline: 3px solid #58a6ff !important;
+        outline-offset: 2px !important;
+        box-shadow: 0 0 0 4px rgba(88, 166, 255, 0.4) !important;
+    }
     
     /* Info boxes */
     .info-card {
@@ -175,16 +180,16 @@ with st.sidebar:
     st.markdown("---")
     st.markdown("### 🌤 Weather Conditions")
 
-    temperature      = st.slider("🌡 Temperature (°C)",        -10.0, 55.0,  28.0, 0.5)
-    humidity         = st.slider("💧 Humidity (%)",              0.0, 100.0,  45.0, 1.0)
-    cloud_cover      = st.slider("☁️ Cloud Cover (%)",           0.0, 100.0,  10.0, 1.0)
-    solar_irradiance = st.slider("☀️ Solar Irradiance (W/m²)",   0.0, 1200.0, 850.0, 10.0)
-    wind_speed       = st.slider("💨 Wind Speed (m/s)",          0.0,  40.0,   3.5, 0.5)
-    rainfall         = st.slider("🌧 Rainfall (mm)",             0.0, 100.0,   0.0, 0.5)
+    temperature      = st.slider("🌡 Temperature (°C)",        -10.0, 55.0,  28.0, 0.5, help="Ambient temperature in degrees Celsius. Affects solar panel efficiency.")
+    humidity         = st.slider("💧 Humidity (%)",              0.0, 100.0,  45.0, 1.0, help="Relative humidity percentage. High humidity can correlate with cloud cover or haze.")
+    cloud_cover      = st.slider("☁️ Cloud Cover (%)",           0.0, 100.0,  10.0, 1.0, help="Percentage of the sky covered by clouds. Reduces direct solar irradiance.")
+    solar_irradiance = st.slider("☀️ Solar Irradiance (W/m²)",   0.0, 1200.0, 850.0, 10.0, help="Solar power received per unit area. Primary driver of solar energy generation.")
+    wind_speed       = st.slider("💨 Wind Speed (m/s)",          0.0,  40.0,   3.5, 0.5, help="Wind speed in meters per second. Can provide minor cooling benefits to panels.")
+    rainfall         = st.slider("🌧 Rainfall (mm)",             0.0, 100.0,   0.0, 0.5, help="Rainfall accumulation in millimeters. Usually associated with heavy clouds and zero output.")
 
     st.markdown("---")
     st.markdown("### 🕐 Time")
-    hour  = st.slider("Hour of Day",  6, 19, 12)
+    hour  = st.slider("Hour of Day",  6, 19, 12, help="Hour of the day (24h format). Solar output peaks around midday and is zero at night.")
     month = st.selectbox(
         "Month",
         options=list(range(1, 13)),
@@ -266,7 +271,7 @@ with tab1:
                 conf_color = {"High": "#06D6A0", "Medium": "#FFD700", "Low": "#FF6B35"}[confidence]
 
                 st.markdown(f"""
-                <div class="info-card">
+                <div class="info-card" role="region" aria-label="Energy prediction result">
                     <h3 style="margin:0; color:#FFD700">Predicted Output</h3>
                     <p style="font-size:3rem; font-weight:900; margin:0.2rem 0; color:#FFD700">
                         {predicted_kwh:.4f} kWh
@@ -449,7 +454,7 @@ with tab3:
 with tab4:
     st.markdown("## ℹ️ About This Project")
     st.markdown("""
-    <div class="info-card">
+    <div class="info-card" role="region" aria-label="About the project">
         <h3>☀️ AI-Powered Solar Energy Output Prediction & Analytics System</h3>
         <p>An end-to-end Machine Learning project for predicting solar energy generation (kWh) 
         based on real-time weather conditions.</p>
