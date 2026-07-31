@@ -179,6 +179,22 @@ def test_category_7_security():
     s_res = sso.authenticate_saml_assertion("<xml>valid</xml>", "user@acme.com")
     assert s_res["authenticated"] is True
 
+    # Test malformed XML fails securely
+    s_res_malformed = sso.authenticate_saml_assertion("<xml>unclosed-tag", "user@acme.com")
+    assert s_res_malformed["authenticated"] is False
+
+    # Test Billion Laughs entity expansion XML is blocked
+    billion_laughs_xml = """<?xml version="1.0"?>
+    <!DOCTYPE lolz [
+     <!ENTITY lol "lol">
+     <!ELEMENT lolz (#PCDATA)>
+     <!ENTITY lol1 "&lol;&lol;&lol;&lol;&lol;&lol;&lol;&lol;&lol;&lol;">
+     <!ENTITY lol2 "&lol1;&lol1;&lol1;&lol1;&lol1;&lol1;&lol1;&lol1;&lol1;&lol1;">
+    ]>
+    <lolz>&lol2;</lolz>"""
+    s_res_billion = sso.authenticate_saml_assertion(billion_laughs_xml, "user@acme.com")
+    assert s_res_billion["authenticated"] is False
+
     rbac = AccessControlPolicyEngine()
     r_res = rbac.evaluate_access("Operator", "EXECUTE_DISPATCH", "US_WEST", "US_WEST")
     assert r_res["authorized"] is True

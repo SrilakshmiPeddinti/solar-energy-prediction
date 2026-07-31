@@ -1,0 +1,4 @@
+## 2026-03-31 - [Prevent XML External Entity (XXE) and XML Entity Expansion Attacks on SAML SSO Assertions]
+**Vulnerability:** Standard Python XML parsers like `xml.etree.ElementTree` or insecure third-party parsers are vulnerable to XML External Entity (XXE) injection and XML Entity Expansion (Billion Laughs) attacks, which can lead to local file disclosure, SSRF, or Denial of Service (DoS).
+**Learning:** Federated SAML assertion metadata elements are often transmitted in XML format. Without safe parser parsing, malicious actors can send crafted XML assertions to disable server processing or retrieve sensitive local files.
+**Prevention:** Use the `defusedxml` package (e.g., `defusedxml.ElementTree`) which disables external entity resolution and entity expansion by default, safeguarding the system from XXE and Billion Laughs.

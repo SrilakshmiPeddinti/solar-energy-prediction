@@ -12,7 +12,16 @@ class SSOIdPFederationManager:
 
     def authenticate_saml_assertion(self, saml_response_xml: str, user_email: str) -> Dict[str, Any]:
         """Validates SAML 2.0 assertion token and returns federated user claims."""
-        valid = len(saml_response_xml) > 10 and "@" in user_email
+        # Securely parse SAML XML payload to prevent XXE & Billion Laughs vulnerabilities
+        import defusedxml.ElementTree as ET
+        try:
+            # This will raise an exception if XML is malformed or contains forbidden entities
+            ET.fromstring(saml_response_xml)
+            parsed_securely = True
+        except Exception:
+            parsed_securely = False
+
+        valid = parsed_securely and len(saml_response_xml) > 10 and "@" in user_email
 
         return {
             "authenticated": valid,
