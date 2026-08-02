@@ -1,0 +1,3 @@
+## 2026-03-05 - Streamlit Custom Element Accessibility
+**Learning:** Custom Streamlit components rendered via custom styling (like buttons) lose their default browser focus outline indicators when standard outlines are reset or customized. Similarly, visual wrappers (like cards) rendered via `unsafe_allow_html=True` lack semantic structure, making them invisible or confusing to assistive technologies.
+**Action:** Always provide custom focus states using `:focus-visible` CSS rules for customized buttons, and decorate HTML-based divs/cards with explicit `role="region"` and descriptive `aria-label` tags to maintain a complete accessibility tree.
