@@ -1,0 +1,3 @@
+## 2026-08-03 - [Streamlit Accessibility & UX Enhancements]
+**Learning:** Custom HTML container blocks styled using custom CSS class tags (like `.info-card`) in Streamlit apps bypass standard Streamlit component wrapping and do not automatically provide screen reader attributes. Adding explicit `role="region"` and `aria-label` tags inside custom raw HTML content keeps the dashboard fully semantic and accessible. Additionally, using custom `:focus-visible` pseudo-class declarations on custom buttons ensures that keyboard navigability is fully visible and clean.
+**Action:** Always include semantic HTML attributes and focus-visible outlines for customized elements rendered in Streamlit via raw markdown containers with `unsafe_allow_html=True`.
