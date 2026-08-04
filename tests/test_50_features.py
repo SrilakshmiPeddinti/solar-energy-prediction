@@ -176,8 +176,23 @@ def test_category_7_security():
     assert m_res["tenant_id"] == "TENANT-A"
 
     sso = SSOIdPFederationManager()
-    s_res = sso.authenticate_saml_assertion("<xml>valid</xml>", "user@acme.com")
+    # Test valid XML assertion
+    s_res = sso.authenticate_saml_assertion("<assertion><id>123</id></assertion>", "user@acme.com")
     assert s_res["authenticated"] is True
+
+    # Test malformed XML assertion
+    s_res_invalid = sso.authenticate_saml_assertion("<xml>invalid", "user@acme.com")
+    assert s_res_invalid["authenticated"] is False
+
+    # Test dangerous/malicious XXE / external entity XML assertion
+    malicious_xml = """<?xml version="1.0" encoding="ISO-8859-1"?>
+    <!DOCTYPE foo [
+      <!ELEMENT foo ANY >
+      <!ENTITY xxe SYSTEM "file:///etc/passwd" >]>
+    <foo>&xxe;</foo>"""
+    # Using defusedxml, parsing this entity-resolved XML should safely handle or fail authentication
+    s_res_malicious = sso.authenticate_saml_assertion(malicious_xml, "user@acme.com")
+    assert s_res_malicious["authenticated"] is False
 
     rbac = AccessControlPolicyEngine()
     r_res = rbac.evaluate_access("Operator", "EXECUTE_DISPATCH", "US_WEST", "US_WEST")
