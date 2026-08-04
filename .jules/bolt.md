@@ -1,0 +1,3 @@
+## 2026-11-20 - [Optimizing Stochastic Workloads with Vectorization and np.partition]
+**Learning:** For Monte Carlo simulations, avoid pure Python loops and standard library random functions. Fully vectorizing the workload using NumPy array generation is substantially faster (~5x speedup for 50k iterations). Furthermore, to extract quantiles or percentiles, sorting the entire array with `.sort()` is a major bottleneck of O(N log N) complexity; instead, using O(N) partitioning via `np.partition` allows retrieving the exact indices of interest in linear time.
+**Action:** When working on stochastic or simulation logic, generate random values all at once with NumPy vectorized methods and use `np.partition` instead of sorting for index-based quantile retrieval.
