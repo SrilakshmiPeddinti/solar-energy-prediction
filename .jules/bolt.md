@@ -1,0 +1,5 @@
+# Bolt's Journal - Critical Learnings Only
+
+## 2026-03-01 - [Stochastic & Monte Carlo Optimizations via Vectorized NumPy and O(N) np.partition]
+**Learning:** Utilizing pure Python loops with the `random` module for large Monte Carlo simulations (e.g., 50,000 iterations) introduces significant CPU overhead due to individual object/type instantiations and interpreter loop overhead. Additionally, sorting the entire simulated array using `yields.sort()` is an O(N log N) operation, which is unnecessary when only a few specific quantile targets (like P10/P50/P90) are needed. Vectorizing the generation of stochastic factors via NumPy and retrieving quantiles using `np.partition` reduces the time complexity of the retrieval step to O(N) and bypasses the Python loop overhead entirely.
+**Action:** Always avoid pure Python loops and standard library random functions for stochastic or Monte Carlo workloads; vectorize using NumPy array generation and retrieve specific quantiles using O(N) `np.partition` rather than sorting the whole array.
