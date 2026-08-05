@@ -74,6 +74,10 @@ st.markdown("""
         transition: transform 0.1s;
     }
     .stButton button:hover { transform: scale(1.03); }
+    .stButton button:focus-visible {
+        outline: 2px solid #FFD700 !important;
+        outline-offset: 2px !important;
+    }
     
     /* Info boxes */
     .info-card {
@@ -175,12 +179,12 @@ with st.sidebar:
     st.markdown("---")
     st.markdown("### 🌤 Weather Conditions")
 
-    temperature      = st.slider("🌡 Temperature (°C)",        -10.0, 55.0,  28.0, 0.5)
-    humidity         = st.slider("💧 Humidity (%)",              0.0, 100.0,  45.0, 1.0)
-    cloud_cover      = st.slider("☁️ Cloud Cover (%)",           0.0, 100.0,  10.0, 1.0)
-    solar_irradiance = st.slider("☀️ Solar Irradiance (W/m²)",   0.0, 1200.0, 850.0, 10.0)
-    wind_speed       = st.slider("💨 Wind Speed (m/s)",          0.0,  40.0,   3.5, 0.5)
-    rainfall         = st.slider("🌧 Rainfall (mm)",             0.0, 100.0,   0.0, 0.5)
+    temperature      = st.slider("🌡 Temperature (°C)",        -10.0, 55.0,  28.0, 0.5, help="Higher temperature can slightly decrease solar panel efficiency.")
+    humidity         = st.slider("💧 Humidity (%)",              0.0, 100.0,  45.0, 1.0, help="High humidity can scatter solar radiation and decrease efficiency.")
+    cloud_cover      = st.slider("☁️ Cloud Cover (%)",           0.0, 100.0,  10.0, 1.0, help="Cloud cover significantly reduces solar irradiance reaching the panels.")
+    solar_irradiance = st.slider("☀️ Solar Irradiance (W/m²)",   0.0, 1200.0, 850.0, 10.0, help="Solar irradiance is the primary driver of solar energy production.")
+    wind_speed       = st.slider("💨 Wind Speed (m/s)",          0.0,  40.0,   3.5, 0.5, help="Wind speed helps cool the panels, potentially improving efficiency.")
+    rainfall         = st.slider("🌧 Rainfall (mm)",             0.0, 100.0,   0.0, 0.5, help="Rainfall can block sunlight, but it also cleans dust off the panels.")
 
     st.markdown("---")
     st.markdown("### 🕐 Time")
@@ -266,7 +270,7 @@ with tab1:
                 conf_color = {"High": "#06D6A0", "Medium": "#FFD700", "Low": "#FF6B35"}[confidence]
 
                 st.markdown(f"""
-                <div class="info-card">
+                <div class="info-card" role="region" aria-label="Energy Output Prediction Result">
                     <h3 style="margin:0; color:#FFD700">Predicted Output</h3>
                     <p style="font-size:3rem; font-weight:900; margin:0.2rem 0; color:#FFD700">
                         {predicted_kwh:.4f} kWh
@@ -449,7 +453,7 @@ with tab3:
 with tab4:
     st.markdown("## ℹ️ About This Project")
     st.markdown("""
-    <div class="info-card">
+    <div class="info-card" role="region" aria-label="Project Overview">
         <h3>☀️ AI-Powered Solar Energy Output Prediction & Analytics System</h3>
         <p>An end-to-end Machine Learning project for predicting solar energy generation (kWh) 
         based on real-time weather conditions.</p>
