@@ -179,6 +179,14 @@ def test_category_7_security():
     s_res = sso.authenticate_saml_assertion("<xml>valid</xml>", "user@acme.com")
     assert s_res["authenticated"] is True
 
+    # Security check: Test malicious XML with DOCTYPE/Entity declaration to ensure
+    # defusedxml successfully intercepts and fails securely (preventing XXE/Billion Laughs).
+    malicious_xml = """<?xml version="1.0"?>
+    <!DOCTYPE test [<!ENTITY xxe "test">]>
+    <xml>&xxe;</xml>"""
+    s_res_malicious = sso.authenticate_saml_assertion(malicious_xml, "user@acme.com")
+    assert s_res_malicious["authenticated"] is False
+
     rbac = AccessControlPolicyEngine()
     r_res = rbac.evaluate_access("Operator", "EXECUTE_DISPATCH", "US_WEST", "US_WEST")
     assert r_res["authorized"] is True
