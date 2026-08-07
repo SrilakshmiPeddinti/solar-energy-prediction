@@ -1,0 +1,3 @@
+## 2026-08-07 - Accessible Streamlit CSS Styled Buttons & Containers
+**Learning:** Streamlit apps often render custom elements via `unsafe_allow_html=True` to enhance the visual design (like `.info-card` and customized `.stButton button`). However, doing so strips native HTML roles/focus states, making them invisible to screen readers and difficult to navigate with a keyboard unless custom `role="region"`, `aria-label`, and CSS `:focus-visible` states are explicitly defined.
+**Action:** Always pair custom raw HTML markup in Streamlit with semantic `role` and `aria-label` tags, and append precise `:focus-visible` styling for interactive buttons within the `<style>` override blocks.
