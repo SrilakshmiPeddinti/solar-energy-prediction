@@ -1,0 +1,4 @@
+## 2026-08-08 - Secure SAML SSO XML Assertion Parsing
+**Vulnerability:** Lack of secure XML parsing on federated SAML assertions in `sso_idp.py`. The original implementation did not parse the XML or only did simple length checks, but when actual XML processing gets added, using the standard standard-library `xml.etree` module exposes the application to XML External Entity (XXE) and XML Entity Expansion (Billion Laughs) DoS vulnerabilities.
+**Learning:** Standard Python XML parsers are highly vulnerable to entity resolution/expansion by default. SAML SSO endpoints are typical high-value targets where attackers can exploit XXE to leak internal system files or trigger resource exhaustion.
+**Prevention:** Always use the `defusedxml` package when parsing untrusted XML payloads such as SAML assertions in security modules. Gracefully handle parsing exceptions and fail securely without revealing stack traces.
