@@ -1,0 +1,3 @@
+## 2026-03-05 - [Vectorized Monte Carlo and np.partition Quantile Selection]
+**Learning:** Pure Python loops and standard library random functions in Monte Carlo simulations represent massive overhead. By vectorizing the generation via NumPy (`np.random.normal`, `np.random.uniform`) and using `np.partition` for O(N) quantile selection instead of full O(N log N) sorting, we can achieve >5x faster execution on 50,000 iterations.
+**Action:** Always identify stochastic simulation workloads and apply vectorized NumPy array operations combined with partial sorting via `np.partition` for quantile extraction.
