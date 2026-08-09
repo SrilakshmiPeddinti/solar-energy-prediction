@@ -74,6 +74,11 @@ st.markdown("""
         transition: transform 0.1s;
     }
     .stButton button:hover { transform: scale(1.03); }
+    .stButton button:focus-visible {
+        outline: 3px solid #58a6ff !important;
+        outline-offset: 2px !important;
+        box-shadow: 0 0 0 3px rgba(88, 166, 255, 0.4) !important;
+    }
     
     /* Info boxes */
     .info-card {
@@ -266,7 +271,7 @@ with tab1:
                 conf_color = {"High": "#06D6A0", "Medium": "#FFD700", "Low": "#FF6B35"}[confidence]
 
                 st.markdown(f"""
-                <div class="info-card">
+                <div class="info-card" role="region" aria-label="Energy Prediction Output Summary">
                     <h3 style="margin:0; color:#FFD700">Predicted Output</h3>
                     <p style="font-size:3rem; font-weight:900; margin:0.2rem 0; color:#FFD700">
                         {predicted_kwh:.4f} kWh
@@ -449,7 +454,7 @@ with tab3:
 with tab4:
     st.markdown("## ℹ️ About This Project")
     st.markdown("""
-    <div class="info-card">
+    <div class="info-card" role="region" aria-label="Project Overview and Objectives">
         <h3>☀️ AI-Powered Solar Energy Output Prediction & Analytics System</h3>
         <p>An end-to-end Machine Learning project for predicting solar energy generation (kWh) 
         based on real-time weather conditions.</p>
