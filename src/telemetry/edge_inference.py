@@ -2,8 +2,7 @@
 FEAT-03: Ultra-Low Latency Edge AI Inference Engine
 ONNX / TensorRT execution wrapper for localized solar forecasting at the edge gateway.
 """
-import numpy as np
-from typing import Dict, Any, List
+from typing import Dict, Any
 
 class EdgeInferenceEngine:
     def __init__(self, model_name: str = "solar_edge_onnx_v1.onnx", target_hardware: str = "NVIDIA_Jetson_Orin"):

@@ -2,7 +2,7 @@
 FEAT-30: Automated Data Quality Sinks & Anomaly Isolation (Great Expectations)
 Validates telemetry schemas and isolates corrupted/anomalous payload events.
 """
-from typing import Dict, Any, List
+from typing import Dict, Any
 
 class DataQualityValidator:
     def __init__(self):

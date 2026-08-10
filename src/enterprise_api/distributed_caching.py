@@ -2,7 +2,7 @@
 FEAT-43: Distributed In-Memory Predictive Caching Layer (Redis + Ray Core)
 Multi-tiered predictive caching layer accelerating GIS tiles and forecast lookups under 100ms.
 """
-from typing import Dict, Any, Optional
+from typing import Dict, Any
 
 class DistributedPredictiveCache:
     def __init__(self, cluster_nodes: int = 3):

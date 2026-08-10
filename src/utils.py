@@ -4,7 +4,6 @@ utils.py — Utility functions for the Solar Energy Output Predictor
 
 import os
 import logging
-import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns

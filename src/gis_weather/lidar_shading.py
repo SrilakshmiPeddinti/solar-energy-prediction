@@ -2,7 +2,6 @@
 FEAT-08: High-Precision LiDAR Topographical 3D Horizon Shading Engine
 Processes 3D point cloud topographical data to calculate solar array ray-tracing shading masks.
 """
-import math
 from typing import Dict, Any
 
 class LiDARHorizonShadingEngine:

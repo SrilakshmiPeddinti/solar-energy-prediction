@@ -1,0 +1,4 @@
+## 2026-08-10 - Strict Tenant Validation & Secure SAML Parsing
+**Vulnerability:** Identified missing input validation on the multi-tenant `tenant_id` which is directly formatted into a row-level security (RLS) SQL filter predicate, presenting a risk of SQL Injection. Additionally, identified potential XML External Entity (XXE) and XML Entity Expansion (Billion Laughs) vulnerabilities in SAML SSO token parsing due to standard/insecure parsing.
+**Learning:** Core security components (such as multi-tenant isolation and SSO/IdP federation) must have strict validation rules and utilize secure parsing libraries (like `defusedxml` in Python) by default rather than assuming clean inputs from clients or upstream components.
+**Prevention:** Validate all critical IDs against tight alphabetic/numeric regexes before concatenating them into query fragments, and enforce the use of `defusedxml` packages for safe processing of XML payloads across all modules.

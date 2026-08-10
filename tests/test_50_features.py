@@ -175,9 +175,17 @@ def test_category_7_security():
     m_res = mt.generate_tenant_context("TENANT-A", "Acme Solar")
     assert m_res["tenant_id"] == "TENANT-A"
 
+    # Verify that SQL injection / malicious tenant IDs are rejected with ValueError
+    with pytest.raises(ValueError, match="Invalid tenant_id format"):
+        mt.generate_tenant_context("TENANT-A'; DROP TABLE tenants; --", "Malicious Tenant")
+
     sso = SSOIdPFederationManager()
     s_res = sso.authenticate_saml_assertion("<xml>valid</xml>", "user@acme.com")
     assert s_res["authenticated"] is True
+
+    # Verify that invalid XML / malicious XML raises ValueError (securely handled)
+    with pytest.raises(ValueError, match="Invalid SAML XML"):
+        sso.authenticate_saml_assertion("<xml>invalid", "user@acme.com")
 
     rbac = AccessControlPolicyEngine()
     r_res = rbac.evaluate_access("Operator", "EXECUTE_DISPATCH", "US_WEST", "US_WEST")
