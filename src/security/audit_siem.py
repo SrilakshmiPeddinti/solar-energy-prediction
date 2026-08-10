@@ -3,7 +3,6 @@ FEAT-34: Enterprise Audit Trail, SOC 2 / ISO 27001 Compliance & SIEM Ingestion
 Immutable append-only event logging for security auditing and SIEM (Splunk / Datadog) ingestion.
 """
 import time
-import json
 import hashlib
 from typing import Dict, Any
 

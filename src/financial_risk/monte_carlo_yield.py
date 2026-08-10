@@ -3,7 +3,6 @@ FEAT-46: Monte Carlo Financial Risk & Revenue Yield Variance Simulator
 50,000-iteration Monte Carlo engine simulating weather volatility, P50/P90 revenue distributions, and Value at Risk (VaR).
 """
 import random
-import numpy as np
 from typing import Dict, Any
 
 class MonteCarloYieldRiskSimulator:

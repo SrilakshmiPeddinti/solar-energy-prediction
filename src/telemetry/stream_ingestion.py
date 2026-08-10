@@ -4,7 +4,7 @@ Apache Kafka / Flink stream processing pipeline simulator with windowing and ded
 """
 from collections import deque
 import time
-from typing import Dict, Any, List, Callable
+from typing import Dict, Any
 
 class SubSecondStreamPipeline:
     def __init__(self, buffer_size: int = 1000):

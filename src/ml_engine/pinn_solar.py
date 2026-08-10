@@ -2,7 +2,6 @@
 FEAT-11: Physics-Informed Neural Networks (PINN) for Photovoltaic Thermodynamics
 Integrates cell heat dissipation equations and thermodynamic loss constraints into PyTorch models.
 """
-import math
 from typing import Dict, Any
 
 class PhysicsInformedSolarNN:

@@ -2,7 +2,7 @@
 FEAT-19: Mixed-Integer Linear Programming (MILP) Multi-Objective Dispatch
 Formulates mathematically optimal solar + BESS dispatch under complex non-linear tariff structures.
 """
-from typing import Dict, Any, List
+from typing import Dict, Any
 
 class MILPMultiObjectiveDispatcher:
     def __init__(self, solver: str = "HiGHS"):

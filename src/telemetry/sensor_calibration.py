@@ -2,8 +2,7 @@
 FEAT-04: Automated Sensor Degradation & Self-Calibration
 Kalman Filter and Isolation Forest framework for pyranometer and temperature sensor drift detection.
 """
-import numpy as np
-from typing import Dict, Any, List
+from typing import Dict, Any
 
 class SensorSelfCalibrationEngine:
     def __init__(self, drift_threshold_pct: float = 5.0):

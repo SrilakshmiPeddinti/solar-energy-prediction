@@ -2,7 +2,7 @@
 FEAT-21: Autonomous Drone Radiometric IR Hotspot & Anomaly Detection
 Computer vision pipeline processing radiometric infrared drone imagery to detect hot cells and open circuits.
 """
-from typing import Dict, Any, List
+from typing import Dict, Any
 
 class DroneIRAnomalyDetector:
     def __init__(self, temp_delta_threshold_c: float = 15.0):

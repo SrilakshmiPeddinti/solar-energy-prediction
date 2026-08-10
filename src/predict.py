@@ -218,7 +218,7 @@ if __name__ == "__main__":
         "hour":                 12,
         "month":                7,
     })
-    print(f"\nSunny summer noon prediction:")
+    print("\nSunny summer noon prediction:")
     print(f"  Predicted energy : {result['predicted_kwh']} kWh")
     print(f"  Confidence       : {result['confidence']}")
     print(f"  Model            : {result['model_name']}\n")
@@ -234,7 +234,7 @@ if __name__ == "__main__":
         "hour":                 9,
         "month":                12,
     })
-    print(f"Cloudy winter morning prediction:")
+    print("Cloudy winter morning prediction:")
     print(f"  Predicted energy : {result2['predicted_kwh']} kWh")
     print(f"  Confidence       : {result2['confidence']}")
     print(f"  Model            : {result2['model_name']}\n")
