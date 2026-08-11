@@ -1,0 +1,5 @@
+# Palette's Journal - Critical UX/Accessibility Learnings
+
+## 2025-02-14 - Semantic ARIA Landmarks in Streamlit
+**Learning:** Streamlit applications often rely on `st.markdown(..., unsafe_allow_html=True)` to render custom CSS or custom container structures (like stats cards or banner alerts). While these visually enrich the user interface, they are rendered as generic non-semantic `div`s. This makes them invisible or hard to parse as coherent regions for screen readers. By using explicit semantic HTML attributes such as `role="region"` and `aria-label="..."`, screen reader users can navigate these visual elements using assistive landmark controls. Additionally, custom-styled Streamlit buttons often lose default focus-visible visual indicators during keyboard navigation, which requires explicitly styling `:focus-visible` states to preserve focus visibility.
+**Action:** Always verify custom-styled elements rendered with `unsafe_allow_html=True` are enriched with semantic landmarks and clear keyboard-accessible focus styles.
