@@ -1,0 +1,4 @@
+## 2026-08-12 - SQL Injection Vulnerability in Multi-Tenant Row-Level Security
+**Vulnerability:** The multi-tenant workspace manager constructed a raw SQL Row-Level Security (RLS) query predicate by directly string-interpolating the user-provided `tenant_id` without validation or parameterization. If an attacker supplied a malicious payload (e.g. `' OR '1'='1`) as the `tenant_id`, they could bypass tenant isolation.
+**Learning:** SQL injection risks can occur not only in main database queries but also in dynamically generated security predicates, RLS filters, or policy engines. String interpolation of inputs must never be trusted in security-sensitive SQL strings.
+**Prevention:** Always strictly validate tenant identifiers using strict alphanumeric and delimiter constraints (e.g., regex `^[a-zA-Z0-9\-_]+$`) before any interpolation. Alternatively, use parameterized query bindings for RLS filters.
