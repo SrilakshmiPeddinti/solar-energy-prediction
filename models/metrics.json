@@ -1,0 +1,28 @@
+{
+  "Linear Regression": {
+    "mae": 0.0733,
+    "rmse": 0.0935,
+    "r2": 0.988
+  },
+  "Ridge Regression": {
+    "mae": 0.0732,
+    "rmse": 0.0934,
+    "r2": 0.988
+  },
+  "Random Forest": {
+    "mae": 0.042,
+    "rmse": 0.0533,
+    "r2": 0.9961
+  },
+  "Gradient Boosting": {
+    "mae": 0.0412,
+    "rmse": 0.0525,
+    "r2": 0.9962
+  },
+  "XGBoost": {
+    "mae": 0.0425,
+    "rmse": 0.0537,
+    "r2": 0.996
+  },
+  "best_model": "Gradient Boosting"
+}
