@@ -179,6 +179,11 @@ def test_category_7_security():
     s_res = sso.authenticate_saml_assertion("<xml>valid</xml>", "user@acme.com")
     assert s_res["authenticated"] is True
 
+    # Test XXE protection
+    xxe_payload = '<?xml version="1.0"?><!DOCTYPE foo [<!ENTITY xxe SYSTEM "file:///etc/passwd">]><xml>&xxe;</xml>'
+    s_xxe_res = sso.authenticate_saml_assertion(xxe_payload, "user@acme.com")
+    assert s_xxe_res["authenticated"] is False
+
     rbac = AccessControlPolicyEngine()
     r_res = rbac.evaluate_access("Operator", "EXECUTE_DISPATCH", "US_WEST", "US_WEST")
     assert r_res["authorized"] is True
