@@ -1,0 +1,3 @@
+## 2026-08-14 - Streamlit Custom Markup Accessibility
+**Learning:** Custom visual containers rendered in Streamlit via `unsafe_allow_html=True` require explicit semantic landmark roles (`role="region"`) and descriptive `aria-label` attributes to ensure screen readers properly announce container context. Additionally, custom-styled buttons need explicit `:focus-visible` CSS rules to maintain visible focus states during keyboard navigation.
+**Action:** Always include `role="region"` and `aria-label` on custom Streamlit HTML cards, and verify `:focus-visible` outline styles are declared when overriding default button CSS.
