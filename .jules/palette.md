@@ -1,0 +1,3 @@
+## 2025-05-18 - Streamlit Custom Components Accessibility & Keyboard Focus
+**Learning:** Custom visual containers in Streamlit created with `st.markdown(..., unsafe_allow_html=True)` require explicit ARIA landmarks (`role="region"` and `aria-label`) so screen readers properly announce distinct UI regions. Additionally, custom CSS overrides for `.stButton button` strip native focus rings unless explicit `:focus-visible` styles are provided.
+**Action:** Always include `role="region"` and `aria-label` when wrapping Streamlit content in HTML cards/containers, and ensure `.stButton button:focus-visible` styling is included whenever custom button CSS is introduced.
