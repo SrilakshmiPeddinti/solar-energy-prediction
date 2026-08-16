@@ -196,7 +196,11 @@ with st.sidebar:
     )
 
     st.markdown("---")
-    predict_btn = st.button("⚡ Predict Energy Output", use_container_width=True)
+    predict_btn = st.button(
+        "⚡ Predict Energy Output",
+        use_container_width=True,
+        help="Calculate predicted solar energy output based on current weather parameters",
+    )
 
 
 # ─────────────────────────────────────────────
