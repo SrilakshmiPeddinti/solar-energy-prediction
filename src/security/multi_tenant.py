@@ -3,6 +3,7 @@ FEAT-31: Multi-Tenant Workspace Isolation with Cell-Level KMS Encryption
 Row-Level Security (RLS) enforcement and KMS envelope key management per tenant.
 """
 import hashlib
+import re
 from typing import Dict, Any
 
 class MultiTenantWorkspaceManager:
@@ -11,6 +12,9 @@ class MultiTenantWorkspaceManager:
 
     def generate_tenant_context(self, tenant_id: str, tenant_name: str) -> Dict[str, Any]:
         """Generates tenant execution context with row-level security predicate."""
+        if not tenant_id or not re.match(r"^[a-zA-Z0-9_-]+$", tenant_id):
+            raise ValueError("Invalid tenant_id format: must be alphanumeric, hyphens, or underscores to prevent SQL injection")
+
         tenant_hash = hashlib.sha256(f"{tenant_id}:{self.kms_key_arn}".encode()).hexdigest()[:16]
         rls_query_filter = f"WHERE tenant_id = '{tenant_id}'"
 
