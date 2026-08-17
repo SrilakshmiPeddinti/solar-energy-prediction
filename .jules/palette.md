@@ -1,0 +1,3 @@
+## 2026-08-17 - Custom Streamlit Containers & CSS Keyboard Focus States
+**Learning:** Custom Streamlit container elements rendered with `unsafe_allow_html=True` require explicit semantic HTML attributes (`role="region"` and `aria-label`) so screen readers can properly identify visual card landmarks. In addition, custom button styling in Streamlit CSS overrides default browser focus indicators, requiring explicit `:focus-visible` outline styles to maintain keyboard navigation accessibility.
+**Action:** When customizing Streamlit component CSS or embedding HTML containers, always include `:focus-visible` outline rules and semantic landmark ARIA attributes (`role` and `aria-label`).
