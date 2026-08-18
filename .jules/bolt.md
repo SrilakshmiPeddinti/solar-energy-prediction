@@ -1,0 +1,3 @@
+## 2026-03-31 - Vectorized Monte Carlo Simulations with O(N) Quantile Partitioning
+**Learning:** Pure Python `for` loops with `random.gauss`/`random.uniform` and Python list `.sort()` create significant CPU overhead during Monte Carlo yield simulations (e.g. 50,000 iterations took ~99ms). Vectorizing array operations with NumPy (`np.random.normal`, `np.random.uniform`) and using `np.partition` for $O(N)$ quantile retrieval reduced execution time to ~7ms (~14x speedup).
+**Action:** For stochastic or Monte Carlo simulation workloads in this codebase, avoid pure Python loops and standard library random functions; vectorize using NumPy array generation and use $O(N)$ partitioning with `np.partition` for quantile retrieval.
