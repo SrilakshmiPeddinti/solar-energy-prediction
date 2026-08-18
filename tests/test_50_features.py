@@ -1,47 +1,80 @@
 """
 Comprehensive Integration Test Suite verifying all 50 Enterprise Upgrade Features.
 """
+
 import pytest
-from src.telemetry import (
-    EdgeMicroInverterCollector, SubSecondStreamPipeline,
-    EdgeInferenceEngine, SensorSelfCalibrationEngine, SCADADERMSController
-)
-from src.gis_weather import (
-    SatelliteNowcastingEngine, AerosolSoilingSimulator,
-    LiDARHorizonShadingEngine, WeatherEnsembleBlender, SevereWeatherPredictor
-)
-from src.ml_engine import (
-    PhysicsInformedSolarNN, TemporalFusionTransformerForecaster,
-    QuantileProbabilisticEnsemble, GraphNeuralNetworkArrayTopology, OnlineLearningConceptDriftEngine
+
+from src.asset_health import (
+    DroneIRAnomalyDetector,
+    ELMicroCrackClassifier,
+    InverterRULPrognostics,
+    PanelWashingScheduler,
+    TrackerActuatorDiagnostics,
 )
 from src.bess_arbitrage import (
-    BESSSoCOptimizer, MarketArbitrageEngine,
-    FrequencyRegulationDispatcher, MILPMultiObjectiveDispatcher, CurtailmentRiskOptimizer
-)
-from src.asset_health import (
-    DroneIRAnomalyDetector, InverterRULPrognostics,
-    PanelWashingScheduler, ELMicroCrackClassifier, TrackerActuatorDiagnostics
-)
-from src.mlops import (
-    EnterpriseFeatureStore, ModelExplainabilityEngine,
-    ShadowDeploymentEvaluator, LineageProvenanceTracker, DataQualityValidator
-)
-from src.security import (
-    MultiTenantWorkspaceManager, SSOIdPFederationManager,
-    AccessControlPolicyEngine, EnterpriseAuditLogger, ZeroTrustAPIGateway
-)
-from src.esg_compliance import (
-    Scope123CarbonCalculator, RenewableEnergyCertificateLedger,
-    EnvironmentalRegulatoryReporter, EUSECDisclosurePipeline, PVLifecycleCircularityTracker
+    BESSSoCOptimizer,
+    CurtailmentRiskOptimizer,
+    FrequencyRegulationDispatcher,
+    MarketArbitrageEngine,
+    MILPMultiObjectiveDispatcher,
 )
 from src.enterprise_api import (
-    MultiRegionK8sClusterManager, StreamingAPIService,
-    DistributedPredictiveCache, DisasterRecoveryVaultManager, RayDistributedBatchInferenceEngine
+    DisasterRecoveryVaultManager,
+    DistributedPredictiveCache,
+    MultiRegionK8sClusterManager,
+    RayDistributedBatchInferenceEngine,
+    StreamingAPIService,
+)
+from src.esg_compliance import (
+    EnvironmentalRegulatoryReporter,
+    EUSECDisclosurePipeline,
+    PVLifecycleCircularityTracker,
+    RenewableEnergyCertificateLedger,
+    Scope123CarbonCalculator,
 )
 from src.financial_risk import (
-    MonteCarloYieldRiskSimulator, VPPAggregator,
-    PPABillingSettlementEngine, ROICalculatorEngine, WeatherDerivativeHedgingEngine
+    MonteCarloYieldRiskSimulator,
+    PPABillingSettlementEngine,
+    ROICalculatorEngine,
+    VPPAggregator,
+    WeatherDerivativeHedgingEngine,
 )
+from src.gis_weather import (
+    AerosolSoilingSimulator,
+    LiDARHorizonShadingEngine,
+    SatelliteNowcastingEngine,
+    SevereWeatherPredictor,
+    WeatherEnsembleBlender,
+)
+from src.ml_engine import (
+    GraphNeuralNetworkArrayTopology,
+    OnlineLearningConceptDriftEngine,
+    PhysicsInformedSolarNN,
+    QuantileProbabilisticEnsemble,
+    TemporalFusionTransformerForecaster,
+)
+from src.mlops import (
+    DataQualityValidator,
+    EnterpriseFeatureStore,
+    LineageProvenanceTracker,
+    ModelExplainabilityEngine,
+    ShadowDeploymentEvaluator,
+)
+from src.security import (
+    AccessControlPolicyEngine,
+    EnterpriseAuditLogger,
+    MultiTenantWorkspaceManager,
+    SSOIdPFederationManager,
+    ZeroTrustAPIGateway,
+)
+from src.telemetry import (
+    EdgeInferenceEngine,
+    EdgeMicroInverterCollector,
+    SCADADERMSController,
+    SensorSelfCalibrationEngine,
+    SubSecondStreamPipeline,
+)
+
 
 def test_category_1_telemetry():
     col = EdgeMicroInverterCollector("PLANT-01")
@@ -65,6 +98,7 @@ def test_category_1_telemetry():
     res = scada.set_active_power_limit(400.0, 500.0)
     assert res["dispatched_kw"] == 400.0
 
+
 def test_category_2_weather_gis():
     sat = SatelliteNowcastingEngine()
     nowcast = sat.forecast_ghi_nowcast(18.52, 73.85, 30)
@@ -85,6 +119,7 @@ def test_category_2_weather_gis():
     sev = SevereWeatherPredictor()
     stow = sev.evaluate_risk_vectors(48.0, 15.0)
     assert stow["stow_command_recommended"] is True
+
 
 def test_category_3_ml_engine():
     pinn = PhysicsInformedSolarNN()
@@ -107,6 +142,7 @@ def test_category_3_ml_engine():
     d_res = drift.update_stream_and_check_drift(100.0, 80.0)
     assert "recent_mae" in d_res
 
+
 def test_category_4_bess_arbitrage():
     bess = BESSSoCOptimizer()
     b_res = bess.optimize_charge_discharge(50.0, 100.0, 180.0)
@@ -127,6 +163,7 @@ def test_category_4_bess_arbitrage():
     curt = CurtailmentRiskOptimizer()
     c_res = curt.evaluate_curtailment_risk(6000.0)
     assert c_res["overage_kw"] == 1000.0
+
 
 def test_category_5_asset_health():
     ir = DroneIRAnomalyDetector()
@@ -149,6 +186,7 @@ def test_category_5_asset_health():
     t_res = tr.diagnose_tracker("TRK-01", 45.0, 40.0, 14.5)
     assert t_res["status"] == "MECHANICAL_BINDING_CURRENT_OVERLOAD"
 
+
 def test_category_6_mlops():
     fs = EnterpriseFeatureStore()
     f_res = fs.get_online_features("ENTITY-01", ["panel_temp_c"])
@@ -170,14 +208,19 @@ def test_category_6_mlops():
     d_res = dq.validate_payload({"solar_irradiance": 2000.0})
     assert d_res["valid"] is False
 
+
 def test_category_7_security():
     mt = MultiTenantWorkspaceManager()
     m_res = mt.generate_tenant_context("TENANT-A", "Acme Solar")
     assert m_res["tenant_id"] == "TENANT-A"
+    with pytest.raises(ValueError, match="Invalid tenant_id"):
+        mt.generate_tenant_context("TENANT-A' OR '1'='1", "Acme Solar")
 
     sso = SSOIdPFederationManager()
     s_res = sso.authenticate_saml_assertion("<xml>valid</xml>", "user@acme.com")
     assert s_res["authenticated"] is True
+    s_res_invalid = sso.authenticate_saml_assertion("<xml>invalid", "user@acme.com")
+    assert s_res_invalid["authenticated"] is False
 
     rbac = AccessControlPolicyEngine()
     r_res = rbac.evaluate_access("Operator", "EXECUTE_DISPATCH", "US_WEST", "US_WEST")
@@ -190,6 +233,7 @@ def test_category_7_security():
     gw = ZeroTrustAPIGateway()
     g_res = gw.process_request("CLIENT-01", True, "/v1/telemetry")
     assert g_res["allowed"] is True
+
 
 def test_category_8_esg():
     esg = Scope123CarbonCalculator()
@@ -211,6 +255,7 @@ def test_category_8_esg():
     pv = PVLifecycleCircularityTracker()
     pv_res = pv.compute_circularity_score(80.0, 70.0)
     assert pv_res["circularity_index_score"] == 74.0
+
 
 def test_category_9_enterprise_api():
     k8s = MultiRegionK8sClusterManager()
@@ -235,6 +280,7 @@ def test_category_9_enterprise_api():
     r_res = ray.execute_batch_inference(["SITE-1", "SITE-2", "SITE-3"])
     assert r_res["sites_processed"] == 3
 
+
 def test_category_10_financial_risk():
     mc = MonteCarloYieldRiskSimulator(iterations=100)
     m_res = mc.run_simulation(10000.0)
@@ -249,12 +295,15 @@ def test_category_10_financial_risk():
     assert p_res["total_invoice_usd"] > 0.0
 
     roi = ROICalculatorEngine()
-    r_res = roi.calculate_project_npv_irr(100000.0, [25000.0, 30000.0, 35000.0, 40000.0, 45000.0])
+    r_res = roi.calculate_project_npv_irr(
+        100000.0, [25000.0, 30000.0, 35000.0, 40000.0, 45000.0]
+    )
     assert r_res["investment_viable"] is True
 
     hedg = WeatherDerivativeHedgingEngine()
     h_res = hedg.calculate_hedge_payout(1400.0)
     assert h_res["insurance_payout_usd"] > 0.0
+
 
 if __name__ == "__main__":
     pytest.main([__file__])
