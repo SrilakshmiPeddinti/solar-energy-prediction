@@ -176,8 +176,13 @@ def test_category_7_security():
     assert m_res["tenant_id"] == "TENANT-A"
 
     sso = SSOIdPFederationManager()
-    s_res = sso.authenticate_saml_assertion("<xml>valid</xml>", "user@acme.com")
+    valid_xml = "<saml>valid_assertion_content</saml>"
+    s_res = sso.authenticate_saml_assertion(valid_xml, "user@acme.com")
     assert s_res["authenticated"] is True
+
+    invalid_xml = "<saml>unclosed_tag"
+    s_res_invalid = sso.authenticate_saml_assertion(invalid_xml, "user@acme.com")
+    assert s_res_invalid["authenticated"] is False
 
     rbac = AccessControlPolicyEngine()
     r_res = rbac.evaluate_access("Operator", "EXECUTE_DISPATCH", "US_WEST", "US_WEST")
